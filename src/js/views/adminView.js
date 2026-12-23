@@ -283,10 +283,12 @@ function loadOverview(slot) {
       const dbInfo = stats.database || {};
       const storageNote = h(
         'p',
-        { style: { fontSize: '0.8rem', color: 'var(--color-text-muted)' } },
+        { style: { fontSize: '0.8rem', color: dbInfo.note ? 'var(--color-warning)' : 'var(--color-text-muted)' } },
         dbInfo.mode === 'mongodb'
           ? 'Active datastore: MongoDB (Mongoose connected).'
-          : 'Active datastore: Persistent server-side file store (data/shopsphere-store.json). Set MONGODB_URI to connect MongoDB/Mongoose.'
+          : dbInfo.note
+            ? `Active datastore: Server-side file store (data/shopsphere-store.json). MongoDB note: ${dbInfo.note}`
+            : 'Active datastore: Persistent server-side file store (data/shopsphere-store.json). Set MONGODB_URI to connect MongoDB/Mongoose.'
       );
 
       const wrap = h(
