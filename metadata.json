@@ -1,0 +1,6 @@
+{
+  "name": "ShopSphere",
+  "description": "Full-stack commercial e-commerce storefront with catalog filtering, persistent cart, demo checkout, customer order tracking, and role-protected admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
